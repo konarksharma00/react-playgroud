@@ -1,0 +1,66 @@
+.profile-container {
+  padding: 40px 32px;
+  background: #f0f2f5;
+  min-height: 100vh;
+}
+
+.profile-controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.profile-select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccd0d5;
+  font-size: 1rem;
+  background: #fff;
+}
+
+.profile-sort-btn {
+  background: #4267B2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.profile-sort-btn:hover {
+  background: #365899;
+}
+
+.profile-grid {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.user-tile {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 24px 18px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.user-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #4267B2;
+  margin-bottom: 12px;
+}
+
+.user-details {
+  font-size: 1rem;
+  color: #333;
+  text-align: center;
+  line-height: 1.6;
+}

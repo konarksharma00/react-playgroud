@@ -1,0 +1,119 @@
+{
+  "imposters": [
+    {
+      "port": 4545,
+      "protocol": "http",
+      "stubs": [
+                {
+          "predicates": [
+            {
+              "equals": { "method": "OPTIONS" }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Access-Control-Allow-Origin": "*",
+                  "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+                  "Access-Control-Allow-Headers": "Content-Type, Authorization"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": { "path": "/api/login", "method": "POST" }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": { "Content-Type": "application/json" },
+                "body": { "success": true, "token": "dummy-token" }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": { "path": "/api/users", "method": "GET" }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": { "Content-Type": "application/json" },
+                "body": [
+                  { "id": 1, "username": "John", "age": 25, "profession": "guitarist" },
+                  { "id": 2, "username": "Mike", "age": 28, "profession": "guitarist" },
+                  { "id": 3, "username": "Sara", "age": 30, "profession": "guitarist" },
+                  { "id": 4, "username": "Paul", "age": 26, "profession": "drummer" },
+                  { "id": 5, "username": "Nina", "age": 29, "profession": "drummer" },
+                  { "id": 6, "username": "Leo", "age": 32, "profession": "drummer" },
+                  { "id": 7, "username": "Amy", "age": 22, "profession": "vocalist" },
+                  { "id": 8, "username": "Tom", "age": 27, "profession": "vocalist" },
+                  { "id": 9, "username": "Emma", "age": 31, "profession": "vocalist" },
+                  { "id": 10, "username": "Rick", "age": 24, "profession": "pianist" },
+                  { "id": 11, "username": "Sophia", "age": 29, "profession": "pianist" },
+                  { "id": 12, "username": "Chris", "age": 35, "profession": "pianist" }
+                ]
+              }
+            }
+          ]
+        },
+                {
+          "predicates": [
+            {
+              "equals": { "path": "/api/users/details", "method": "GET" }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": { "Content-Type": "application/json" },
+                "body": [
+                  {
+                  "id": 1,
+                  "username": "John",
+                  "age": 25,
+                  "profession": "guitarist",
+                  "location": "Los Angeles, CA",
+                  "followers": 12800,
+                  "revenueEarned": 54000,
+                  "currency": "USD",
+                  "songsReleased": [
+                    {
+                      "title": "Midnight Groove",
+                      "releaseDate": "2023-03-15",
+                      "streams": 1200000
+                    },
+                    {
+                      "title": "Sunset Jam",
+                      "releaseDate": "2022-11-02",
+                      "streams": 950000
+                    }
+                  ],
+                  "socialLinks": {
+                    "instagram": "https://instagram.com/john_guitarist",
+                    "twitter": "https://twitter.com/john_guitarist",
+                    "youtube": "https://youtube.com/johnguitarist"
+                  },
+                  "bio": "John is a passionate guitarist known for his energetic performances and soulful compositions. He has played at major festivals and collaborated with top artists."
+                }                 
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
